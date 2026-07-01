@@ -1,0 +1,5 @@
+[
+  { "id": "p_priya", "name": "Priya Nair", "email": "priya@acme.example", "rolePreset": "DEV" },
+  { "id": "p_sam", "name": "Sam Okafor", "email": "sam@acme.example", "rolePreset": "TL" },
+  { "id": "p_mei", "name": "Mei Lin", "email": "mei@acme.example", "rolePreset": "PM" }
+]

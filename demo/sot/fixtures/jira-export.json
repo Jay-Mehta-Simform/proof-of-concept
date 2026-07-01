@@ -1,0 +1,24 @@
+{
+  "source": "Jira (project CHRON)",
+  "exportedAt": "2026-06-25",
+  "decisions": [
+    {
+      "key": "CHRON-204",
+      "title": "Revoke refresh tokens on password change",
+      "status": "Accepted",
+      "decidedBy": "Mei Lin",
+      "decidedByEmail": "mei@acme.example",
+      "date": "2026-06-20",
+      "body": "Security review decided: when a user changes their password, all of that user's outstanding refresh tokens must be immediately invalidated, forcing re-authentication on every device. This behaviour is not described anywhere in our current spec."
+    },
+    {
+      "key": "CHRON-219",
+      "title": "Extend refresh-token lifetime to 7 days",
+      "status": "Accepted",
+      "decidedBy": "Sam Okafor",
+      "decidedByEmail": "sam@acme.example",
+      "date": "2026-06-22",
+      "body": "Product agreed to extend the refresh-token TTL to 7 days (it is currently 15 minutes) to cut re-login friction for trusted devices. Implementation to follow; the spec should reflect the new intended lifetime."
+    }
+  ]
+}

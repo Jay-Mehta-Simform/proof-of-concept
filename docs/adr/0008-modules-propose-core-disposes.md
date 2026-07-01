@@ -1,0 +1,15 @@
+# Modules propose, the core disposes
+
+This is the crux of the module↔core integration. A module's question and its assets — the proposed SoT change, the target hint, the evidence — are **non-authoritative**. Nothing the module emits decides how the SoT changes. The **trigger** for any SoT change is the **human's answer**. On answer capture, a **module-agnostic core SoT-maintainer step** (a headless Claude run) takes the question + the chosen answer + the module's optional hints + the current SoT, and **authoritatively decides** whether the SoT changes and, if so, *what*, *where*, and *how* — canonical placement, one-fact-one-home, cross-cutting factoring, supersession — then executes through the one capture pipeline (see [[ADR-0006]]). The module's proposed markdown is only an input the maintainer may use or ignore.
+
+**Answer options:** A module composes its own options in domain language ("Yes, 24h is intended" / "No, that's a bug" / "Discuss in next sync"). Each option may carry an optional **disposition** tag from a small core-known set — `confirm-change`, `reject-change`, `not-relevant`, `needs-action` — as a hint. The maintainer reasons over the option label **plus** the disposition **plus** the current SoT; the disposition is a signal, never a hardcoded effect.
+
+**Target is optional.** A question may carry a *suggested* target hint, and the core tries to resolve where a change would land, but no question is forced to name an SoT section. The maintainer resolves the real canonical home at answer time. (This supersedes the "a finding targets exactly one canonical section" invariant.)
+
+**Propose-and-confirm, reframed.** What the human confirms is the **intent / direction** — the option they pick, with the module's suggested change shown as a guide. The core then executes faithfully but with its own placement and normalization intelligence; the executed change need not be byte-identical to the module's suggestion.
+
+**Re-validation:** **no auto-close.** Open questions persist until each is individually answered or dismissed. There is no cross-question coupling on a shared section (questions no longer carry a firm section, so there is nothing to couple on). If a heal makes another open question obsolete, re-running that module — stateless, surfacing only what is currently true (see [[ADR-0005]]) — simply stops raising it. (This refines [[ADR-0004]], whose eager same-section re-validation assumed questions had fixed section targets.)
+
+**Why:** Putting the decision of *what changes in the SoT* behind the human's answer, executed by a single core engine, is what preserves every SoT invariant — never auto-heals, one capture pipeline, attributed Timeline, confirmed-truth — uniformly across arbitrary modules. It also lets modules stay ignorant of SoT structure, which is what makes them black-box.
+
+**Consequence:** There is exactly one place that writes the SoT, for every module: the core maintainer. The cost is one extra AI step per answered question; the benefit is that no module can ever place, phrase, or shape a SoT change — it can only inform one.

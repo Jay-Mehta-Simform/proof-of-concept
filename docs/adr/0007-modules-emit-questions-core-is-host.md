@@ -1,0 +1,9 @@
+# Modules are detectors that emit questions; the core is the host
+
+A module's responsibility **ends at producing questions**. It watches one surface, detects situations where the SoT and reality may disagree (or where context is missing), and emits **questions plus assets** — evidence, a rationale, optionally a *suggested* SoT change, an optional target hint, and an owner hint. It never writes the SoT and never composes the SoT change. The **core is a host**: it stores, displays, routes, and ages the questions, and — only on a human answer — owns the change to the SoT (see [[ADR-0008]]).
+
+**Distribution:** Modules are **build-time, first-party packages** — a manifest + an engine + optional UI components — discovered through a registry and compiled into the host (the same way a Next.js app imports a third-party SDK and renders its components). Runtime / community-installed plugins (dynamic loading, sandboxing, isolated engine execution, a permissions model) are **explicitly out of scope**; if that vision returns it is a deliberate redesign of the loader and trust boundary, not a tax paid now.
+
+**Why:** Concentrating every SoT-integrity rule in the core — and keeping modules ignorant of SoT structure — is what makes modules genuinely black-box and portable. A module reasons in plain domain terms ("the refresh-token TTL looks like it changed to 24h — intended?"); it does not need to know about canonical homes, one-fact-one-home, cross-cutting factoring, or section anchors. Build-time packaging keeps the hackathon feasible while still delivering true plug-n-play at the code level: a new surface is a new package, not new core work.
+
+**Consequence:** Everything a human sees in the inbox is a **question**, uniform across every present and future module. Adding a module = dropping in a package that implements the contract. The core's correctness is independent of any module's quality; a module is judged only on the questions it raises.
